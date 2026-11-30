@@ -239,4 +239,6 @@
     el.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open()));
   });
   if (new URLSearchParams(location.search).has('open')) { C.openDelay = 0; open(); }
+  // shop showcase: open by itself after a moment
+  if (new URLSearchParams(location.search).has('autoplay')) setTimeout(open, 1400);
 })();
