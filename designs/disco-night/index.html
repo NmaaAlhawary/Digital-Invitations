@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120c1c" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&family=Monoton&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="beams" aria-hidden="true"></div>
+    <div class="spots" aria-hidden="true"></div>
+
+    <div class="ball-wrap" aria-hidden="true">
+      <div class="cord"></div>
+      <svg class="ball" viewBox="0 0 200 200">
+        <defs>
+          <pattern id="tiles" width="14" height="14" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="#7d7a8c" />
+            <rect x="1" y="1" width="12" height="12" fill="#c9c6d6" />
+            <rect x="1" y="1" width="6" height="6" fill="#ecebf3" />
+            <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="14 0" dur="1.4s" repeatCount="indefinite" />
+          </pattern>
+          <radialGradient id="shade" cx=".35" cy=".3" r=".75">
+            <stop offset="0" stop-color="#fff" stop-opacity=".55" />
+            <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+            <stop offset="1" stop-color="#140c22" stop-opacity=".85" />
+          </radialGradient>
+          <clipPath id="ballClip"><circle cx="100" cy="100" r="92" /></clipPath>
+        </defs>
+        <g clip-path="url(#ballClip)">
+          <rect width="200" height="200" fill="url(#tiles)" />
+          <g fill="#ff9be6" opacity=".55"><rect x="43" y="57" width="12" height="12" /><rect x="127" y="113" width="12" height="12" /></g>
+          <g fill="#8fe6ff" opacity=".55"><rect x="99" y="29" width="12" height="12" /><rect x="57" y="141" width="12" height="12" /></g>
+          <circle cx="100" cy="100" r="92" fill="url(#shade)" />
+        </g>
+        <g class="glints" fill="#fff">
+          <path d="M62 52 l3 10 10 3 -10 3 -3 10 -3 -10 -10 -3 10 -3Z" />
+          <path d="M132 84 l2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2Z" />
+          <path d="M86 138 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="party-copy">
+      <p class="pc-small">LET'S PARTY</p>
+      <p class="pc-name" data-names></p>
+      <p class="pc-sub" data-subtitle></p>
+    </div>
+
+    <div class="closed-copy">
+      <p class="intro-guest" data-guest></p>
+      <p class="cc-title">جاهزين للسهرة؟ 🪩</p>
+    </div>
+    <p class="tap-hint">اضغطوا لتشغيل الأضواء</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script>
+    (function () {
+      const colors = ['#ff6ad5', '#8fe6ff', '#ffe56a', '#b388ff', '#ffffff'];
+      let s = 3;
+      const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      const box = document.querySelector(".spots"); let c;
+      for (let i = 0; i < 90; i++) {
+        const d = document.createElement('i');
+        const z = 3 + rnd() * 7;
+        d.style.cssText = `left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 100).toFixed(1)}%;width:${z}px;height:${z}px;background:${(c = colors[(rnd() * colors.length) | 0])};color:${c};animation-delay:${(rnd() * 2).toFixed(2)}s`;
+        box.append(d);
+      }
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script>document.querySelectorAll('[data-subtitle]').forEach((el) => (el.textContent = INVITE.subtitle || ''));</script>
+  <script src="../../core/engine.js"></script>
+  <script src="../../core/confetti.js"></script>
+</body>
+</html>

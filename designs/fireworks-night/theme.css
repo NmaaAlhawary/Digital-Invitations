@@ -1,0 +1,46 @@
+/* Fireworks Night — city skyline under the stars; tapping starts a fireworks show. */
+:root {
+  --bg: #f3f1f7;
+  --paper: #ffffff;
+  --ink: #1f2140;
+  --muted: #74769a;
+  --accent: #2e3470;
+  --accent-ink: #fff;
+  --gold: #d8b25e;
+  --line: rgba(46, 52, 112, 0.14);
+}
+body { background: linear-gradient(#e6e5f1, #f7f5fa 40%); background-attachment: fixed; }
+
+#intro { cursor: pointer; overflow: hidden; background: #0f1430; }
+.night { position: absolute; inset: 0; background: linear-gradient(#0b0f28, #1b2050 55%, #3a2f5e 85%, #5a3d63); }
+.stars {
+  position: absolute;
+  inset: 0 0 30%;
+  background-image:
+    radial-gradient(1.4px 1.4px at 10% 12%, #fff, transparent), radial-gradient(1px 1px at 22% 30%, #fffc, transparent),
+    radial-gradient(1.2px 1.2px at 35% 8%, #fff, transparent), radial-gradient(1px 1px at 48% 24%, #fffa, transparent),
+    radial-gradient(1.5px 1.5px at 62% 15%, #fff, transparent), radial-gradient(1px 1px at 74% 34%, #fffb, transparent),
+    radial-gradient(1.3px 1.3px at 86% 9%, #fff, transparent), radial-gradient(1px 1px at 92% 40%, #fff9, transparent),
+    radial-gradient(1px 1px at 5% 45%, #fff9, transparent), radial-gradient(1.2px 1.2px at 56% 50%, #fffa, transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { to { opacity: 0.55; } }
+.moon { position: absolute; top: 7%; left: 12%; width: 60px; filter: drop-shadow(0 0 16px rgba(255, 244, 214, 0.6)); }
+#fw { position: absolute; inset: 0; width: 100%; height: 100%; }
+.skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30%; }
+
+.intro-copy { position: absolute; inset: 22% 16px auto; text-align: center; color: #f5ecd6; transition: transform 2.4s ease 0.3s; }
+body.opening .intro-copy { transform: translateY(-20px) scale(1.06); }
+.intro-eyebrow { font-family: var(--font-serif); letter-spacing: 0.08em; opacity: 0.85; }
+.intro-names { font-family: var(--font-script); font-size: clamp(2.8rem, 12vw, 4rem); direction: ltr; line-height: 1.3; color: #f0d48c; text-shadow: 0 0 24px rgba(240, 212, 140, 0.45); }
+.intro-ar { font-size: 1.2rem; }
+.intro-guest { display: inline-block; margin-top: 10px; padding: 1px 14px; border: 1px solid rgba(240, 212, 140, 0.5); border-radius: 999px; font-size: 0.95rem; }
+.tap-hint { position: absolute; bottom: max(36px, env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; color: #f0d48c; }
+
+/* content */
+.hero { background: linear-gradient(#0b0f28, #2a2a5a); color: #f5ecd6; border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.hero .names, .hero .bismillah { color: #f0d48c; }
+.hero .eyebrow, .hero .verse-ref, .hero .names em { color: rgba(245, 236, 214, 0.75); }
+.card { border: 1px solid var(--line); }
+.divider i { border-color: var(--gold); }
+.timeline li::after { background: var(--gold); }

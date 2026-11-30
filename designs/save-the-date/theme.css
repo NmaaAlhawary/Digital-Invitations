@@ -1,0 +1,65 @@
+/* Save the Date — a desk calendar flips to the wedding month and the day gets circled. */
+:root {
+  --bg: #f2eee8;
+  --paper: #fffdf9;
+  --ink: #2f2a26;
+  --muted: #8a8178;
+  --accent: #b5473a;
+  --accent-ink: #fff;
+  --gold: #b99a66;
+  --line: rgba(47, 42, 38, 0.13);
+}
+body { background: linear-gradient(#ebe5dc, #f6f3ee 40%); background-attachment: fixed; }
+
+#intro { cursor: pointer; overflow: hidden; background: radial-gradient(80% 60% at 50% 40%, #f7f3ec, #e4ddd2); }
+.intro-guest { position: absolute; top: 8%; inset-inline: 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
+
+.cal {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(300px, 80vw);
+  aspect-ratio: 0.95;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  perspective: 1100px;
+  transition: transform 1.2s ease 1.8s;
+}
+body.opening .cal { transform: translate(-50%, -50%) rotate(0) scale(1.05); }
+.cal::before { content: ''; position: absolute; inset: 6px -2px -6px 2px; background: #d8cfc1; border-radius: 10px; box-shadow: 0 24px 40px -14px rgba(60, 40, 20, 0.4); }
+.rings { position: absolute; top: -12px; left: 12%; right: 12%; display: flex; justify-content: space-between; z-index: 5; }
+.rings i { width: 12px; height: 26px; border-radius: 6px; background: linear-gradient(90deg, #6f6a64, #d6d1ca, #6f6a64); }
+
+.page {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 26px 16px 14px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  backface-visibility: hidden;
+}
+.page header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 8px; }
+.page header strong { font-size: 1.5rem; }
+.page header small { font-family: var(--font-serif); color: var(--muted); letter-spacing: 0.08em; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 0; text-align: center; font-size: 0.95rem; }
+.grid b { color: var(--muted); font-size: 0.8rem; }
+.grid span { position: relative; line-height: 1.9; }
+.grid .mark { color: var(--accent); font-weight: 700; }
+.circle { position: absolute; left: 50%; top: 50%; width: 46px; transform: translate(-50%, -52%); overflow: visible; }
+.circle path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; }
+body.opening .circle path { transition: stroke-dashoffset 0.9s ease 1.3s; stroke-dashoffset: 0; }
+
+.page.prev { transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(0.55, 0, 0.3, 1) 0.15s, opacity 0.3s 0.9s; z-index: 2; }
+body.opening .page.prev { transform: rotateX(165deg); opacity: 0; }
+
+.std { position: absolute; left: 0; right: 0; top: 72%; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity 0.8s 1.9s, transform 0.8s 1.9s; }
+body.opening .std { opacity: 1; transform: none; }
+.std-title { font-family: var(--font-script); font-size: clamp(2.6rem, 12vw, 3.4rem); color: var(--accent); direction: ltr; line-height: 1.2; }
+.std-names { font-family: var(--font-serif); letter-spacing: 0.2em; text-transform: uppercase; direction: ltr; color: var(--ink); }
+.tap-hint { position: absolute; bottom: max(30px, env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; color: var(--accent); }
+
+/* content */
+.hero { background: var(--paper); border-radius: var(--radius); box-shadow: var(--card-shadow); border-top: 6px solid var(--accent); }
+.card { border: 1px solid var(--line); }
+.divider i { border-color: var(--accent); }
+.timeline li::after { background: var(--accent); }

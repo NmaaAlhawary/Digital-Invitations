@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f1ea" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <svg class="arch" viewBox="0 0 400 800" aria-hidden="true">
+      <defs>
+        <radialGradient id="rose1"><stop offset="0" stop-color="#e79aa6" /><stop offset="1" stop-color="#f6cfd2" /></radialGradient>
+        <radialGradient id="rose2"><stop offset="0" stop-color="#f2b48f" /><stop offset="1" stop-color="#fbe0cc" /></radialGradient>
+        <radialGradient id="rose3"><stop offset="0" stop-color="#eadfd3" /><stop offset="1" stop-color="#fffaf4" /></radialGradient>
+        <symbol id="rose" viewBox="-30 -30 60 60" overflow="visible">
+          <circle r="26" style="fill: var(--rose)" />
+          <g fill="none" stroke="rgba(120,60,60,.28)" stroke-width="1.4" stroke-linecap="round">
+            <path d="M-18 6 C-20 -14 4 -22 16 -8" /><path d="M18 -2 C20 16 -4 22 -14 10" />
+            <path d="M-10 -2 C-8 -12 8 -12 8 0" /><path d="M6 4 C4 10 -6 10 -6 2" />
+          </g>
+        </symbol>
+        <symbol id="leaf" viewBox="0 -10 40 20" overflow="visible">
+          <path d="M0 0 C10 -12 30 -10 40 0 C30 10 10 12 0 0Z" fill="#9db28c" /><path d="M2 0 H36" stroke="#7f9670" stroke-width="1" />
+        </symbol>
+      </defs>
+      <path id="archPath" d="M84 680 V340 A116 116 0 0 1 316 340 V680" fill="none" stroke="#c9a46a" stroke-width="2" />
+      <path d="M96 680 V342 A104 104 0 0 1 304 342 V680" fill="none" stroke="#c9a46a" stroke-width=".8" opacity=".7" />
+      <g id="blooms"></g>
+    </svg>
+    <div class="petals" aria-hidden="true"></div>
+
+    <div class="inside">
+      <p class="in-eyebrow" data-eyebrow></p>
+      <p class="in-names" data-names></p>
+      <p class="in-ar" data-names-ar></p>
+      <p class="intro-guest" data-guest></p>
+    </div>
+    <p class="tap-hint">اضغطوا لتتفتّح الورود</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script>
+    (function () {
+      const path = document.getElementById('archPath');
+      const L = path.getTotalLength();
+      const fills = ['url(#rose1)', 'url(#rose2)', 'url(#rose3)'];
+      let s = 7;
+      const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      let out = '';
+      // clusters thicker at the top of the arch and at the feet
+      const spots = [0.02, 0.06, 0.1, 0.3, 0.36, 0.42, 0.46, 0.5, 0.54, 0.58, 0.64, 0.7, 0.9, 0.94, 0.98];
+      spots.forEach((t, i) => {
+        const p = path.getPointAtLength(L * t);
+        const delay = (Math.abs(t - 0.5) * 2.2).toFixed(2);
+        for (let k = 0; k < 2; k++) {
+          const a = rnd() * 360, ox = (rnd() - 0.5) * 22, oy = (rnd() - 0.5) * 22;
+          out += `<g transform="rotate(${a.toFixed(0)} ${p.x + ox} ${p.y + oy})"><use href="#leaf" class="bud" style="--d:${delay}s" x="${p.x + ox}" y="${p.y + oy - 8}" width="34" height="17"/></g>`;
+        }
+        const r = 14 + rnd() * 12;
+        out += `<use href="#rose" class="bud" style="--d:${delay}s;--rose:${fills[i % 3]}" x="${(p.x - r).toFixed(1)}" y="${(p.y - r).toFixed(1)}" width="${(r * 2).toFixed(1)}" height="${(r * 2).toFixed(1)}"/>`;
+        if (i % 2) {
+          const r2 = 9 + rnd() * 6, ox = (rnd() - 0.5) * 34, oy = (rnd() - 0.5) * 34;
+          out += `<use href="#rose" class="bud" style="--d:${(+delay + 0.25).toFixed(2)}s;--rose:${fills[(i + 1) % 3]}" x="${(p.x + ox - r2).toFixed(1)}" y="${(p.y + oy - r2).toFixed(1)}" width="${(r2 * 2).toFixed(1)}" height="${(r2 * 2).toFixed(1)}"/>`;
+        }
+      });
+      document.getElementById('blooms').innerHTML = out;
+      const pe = document.querySelector('.petals');
+      for (let i = 0; i < 16; i++) {
+        const d = document.createElement('i');
+        d.style.cssText = `left:${(rnd() * 100).toFixed(0)}%;--d:${(rnd() * 5).toFixed(2)}s;--t:${(6 + rnd() * 5).toFixed(1)}s;--x:${((rnd() - 0.5) * 120).toFixed(0)}px`;
+        pe.append(d);
+      }
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

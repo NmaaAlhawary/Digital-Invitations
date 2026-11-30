@@ -1,0 +1,130 @@
+/* Olive Lace — embossed scalloped flaps that part from a wax seal. */
+:root {
+  --bg: #ebe8da;
+  --paper: #f7f4e8;
+  --ink: #3d3c26;
+  --muted: #7a785f;
+  --accent: #626139;
+  --accent-ink: #f7f4e8;
+  --gold: #b79c63;
+  --line: rgba(61, 60, 38, 0.16);
+  --font-serif: 'Cormorant Garamond', serif;
+}
+body { background: var(--bg); }
+
+#intro { background: #6c6b46; overflow: hidden; }
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 50dvh);
+  height: max(100dvh, 200vw);
+  transform: translate(-50%, -50%);
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #efe9cf;
+  background:
+    radial-gradient(60% 40% at 50% 50%, #7a7950 0%, #636240 70%, #58573a 100%);
+  opacity: 0.2;
+  transition: opacity 1.2s ease 0.8s;
+}
+body.opening .inner { opacity: 1; }
+.inner-eyebrow { font-family: var(--font-serif); letter-spacing: 0.4em; font-size: 0.9rem; }
+.inner-names {
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 11vw, 4rem);
+  direction: ltr;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 -1px 0 rgba(255, 255, 255, 0.15);
+  transform: scale(0.92);
+  transition: transform 2.2s ease 0.8s;
+}
+body.opening .inner-names { transform: none; }
+
+.flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 1.9s cubic-bezier(0.65, 0, 0.25, 1) 0.45s;
+}
+body.opening .flap.left { transform: translateX(-78%) rotate(-3deg); }
+body.opening .flap.right { transform: translateX(78%) rotate(3deg); }
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+  background:
+    radial-gradient(circle at 35% 30%, #d9c48f 0%, #b79c63 45%, #8d7443 100%);
+  box-shadow: 0 6px 14px rgba(30, 30, 10, 0.45), inset 0 -3px 6px rgba(70, 50, 20, 0.45), inset 0 3px 5px rgba(255, 245, 210, 0.5);
+  display: grid;
+  place-items: center;
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1.4), opacity 0.5s 0.2s;
+  animation: breathe 2.6s ease-in-out infinite;
+}
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(90, 70, 30, 0.55);
+  box-shadow: inset 0 1px 2px rgba(255, 240, 200, 0.5), 0 1px 0 rgba(255, 240, 200, 0.4);
+}
+.seal span {
+  font-family: var(--font-script);
+  font-size: 30px;
+  color: #6b5428;
+  direction: ltr;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6), 0 -1px 0 rgba(60, 40, 10, 0.35);
+}
+.seal:focus-visible { outline: 2px solid #f1eed6; outline-offset: 6px; }
+body.opening .seal { transform: translate(-50%, -50%) scale(0.2) rotate(-20deg); opacity: 0; animation: none; }
+@keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.05); } }
+
+.tap-hint, .intro-guest {
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  color: #f1eed6;
+  pointer-events: none;
+}
+.tap-hint { top: calc(50% + 70px); font-size: 1rem; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+.intro-guest {
+  top: max(32px, env(safe-area-inset-top));
+  font-size: 1.05rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- content: cream paper with stitched (perforated) borders ---- */
+.hero {
+  background: radial-gradient(70% 60% at 50% 40%, #7a7950, #626139);
+  color: #f1eed6;
+  border-radius: var(--radius);
+  padding: 40px 18px;
+  outline: 1.5px dashed rgba(241, 238, 214, 0.45);
+  outline-offset: -10px;
+  box-shadow: var(--card-shadow);
+}
+.hero .names, .hero .bismillah { color: #f1eed6; }
+.hero .names em, .hero .eyebrow, .hero .verse-ref { color: rgba(241, 238, 214, 0.75); }
+.hero .divider i { border-color: #d9c48f; }
+.card {
+  outline: 1.5px dashed rgba(98, 97, 57, 0.28);
+  outline-offset: -10px;
+}
+.divider i { border-color: var(--gold); }
+.timeline li::after { background: var(--gold); }

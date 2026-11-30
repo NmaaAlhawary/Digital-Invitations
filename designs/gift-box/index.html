@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fde6dc" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="dots" aria-hidden="true"></div>
+    <div class="intro-copy">
+      <p class="intro-guest" data-guest></p>
+      <p class="intro-eyebrow">في عندك هدية! 🎁</p>
+    </div>
+
+    <div class="balloons" aria-hidden="true"></div>
+    <div class="reveal-name" aria-hidden="true">
+      <p class="rn-eyebrow" data-eyebrow></p>
+      <p class="rn-name" data-names></p>
+      <p class="rn-sub" data-subtitle></p>
+    </div>
+
+    <div class="gift" aria-hidden="true">
+      <div class="lid"><div class="bow"><i></i><i></i><b></b></div></div>
+      <div class="body"></div>
+    </div>
+
+    <p class="tap-hint">اضغطوا على الهدية لفتح الدعوة</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script>
+    (function () {
+      const colors = ['#ff8fab', '#ffc857', '#7ed0e8', '#b69cff', '#8fe3b0'];
+      const box = document.querySelector('.balloons');
+      [[18, 0.0], [34, 0.25], [50, 0.1], [66, 0.35], [82, 0.15], [26, 0.5], [74, 0.55]].forEach(([x, d], i) => {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.cssText = `left:${x}%;--c:${colors[i % colors.length]};--d:${d}s;--s:${0.8 + (i % 3) * 0.15}`;
+        box.append(b);
+      });
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script>document.querySelectorAll('[data-subtitle]').forEach((el) => (el.textContent = INVITE.subtitle || ''));</script>
+  <script src="../../core/engine.js"></script>
+  <script src="../../core/confetti.js"></script>
+</body>
+</html>

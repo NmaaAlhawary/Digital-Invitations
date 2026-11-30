@@ -1,0 +1,70 @@
+/* Lantern Night — Ramadan fanous lanterns light up one by one. Iftar invitations. */
+:root {
+  --bg: #f5f0e6;
+  --paper: #fffbf2;
+  --ink: #261d3d;
+  --muted: #7d7392;
+  --accent: #3b2d6b;
+  --accent-ink: #fff;
+  --gold: #d9a441;
+  --line: rgba(59, 45, 107, 0.14);
+}
+body { background: linear-gradient(#e9e2f0, #f7f2e8 40%); background-attachment: fixed; }
+
+#intro { cursor: pointer; overflow: hidden; background: radial-gradient(90% 60% at 50% 30%, #2d2456, #16122e 70%, #0d0a1d); }
+.pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background:
+    conic-gradient(from 45deg, #f6d98c 0 25%, transparent 0 50%, #f6d98c 0 75%, transparent 0) 0 0 / 26px 26px;
+  mask: linear-gradient(transparent, #000 60%);
+}
+.crescent { position: absolute; top: 34%; right: 12%; width: 70px; filter: drop-shadow(0 0 16px rgba(246, 217, 140, 0.55)); }
+
+.lantern {
+  position: absolute;
+  top: 0;
+  width: calc(60px * var(--s));
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  animation: swing var(--sw) ease-in-out infinite alternate;
+}
+@keyframes swing { from { rotate: -3deg; } to { rotate: 3deg; } }
+.string { width: 1.5px; height: var(--h); margin: 0 auto; background: linear-gradient(#000, #c99a45); }
+.lantern svg { display: block; width: 100%; height: auto; }
+.glow {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--h) + 66px * var(--s));
+  width: calc(170px * var(--s));
+  height: calc(170px * var(--s));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lit) 70%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.6s var(--d);
+}
+body.opening .lantern .glow { opacity: 1; }
+body.opening .lantern svg { animation: lightUp 0.6s var(--d) forwards; }
+@keyframes lightUp { to { filter: brightness(1.15) drop-shadow(0 0 10px var(--lit)); } }
+@property --glass { syntax: '<color>'; inherits: true; initial-value: #3a2b52; }
+.lantern { --glass: #3a2b52; transition: --glass 0.6s var(--d); }
+body.opening .lantern { --glass: var(--lit); }
+
+.intro-copy { position: absolute; inset: 56% 16px auto; text-align: center; color: #f5ecd6; }
+.ramadan { font-family: 'Aref Ruqaa', serif; font-size: clamp(2.6rem, 13vw, 3.6rem); color: #f6d98c; line-height: 1.3; text-shadow: 0 0 20px rgba(246, 217, 140, 0.35); }
+.intro-eyebrow { font-size: 1.05rem; opacity: 0.85; }
+.intro-names { font-size: 1.4rem; font-weight: 700; }
+.intro-guest { display: inline-block; margin-top: 8px; padding: 0 14px; border: 1px solid rgba(246, 217, 140, 0.45); border-radius: 999px; }
+.tap-hint { position: absolute; bottom: max(30px, env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; color: #f6d98c; }
+
+/* content */
+.hero { background: radial-gradient(90% 70% at 50% 10%, #2d2456, #16122e); color: #f5ecd6; border-radius: var(--radius); box-shadow: var(--card-shadow), inset 0 0 0 6px #16122e, inset 0 0 0 7.5px var(--gold); }
+.hero .names { font-family: 'Aref Ruqaa', serif; color: #f6d98c; font-size: clamp(2.2rem, 11vw, 3rem); }
+.hero .names-ar { display: none; }
+.hero .bismillah { color: #f6d98c; }
+.hero .eyebrow, .hero .verse-ref { color: rgba(245, 236, 214, 0.75); }
+.card { border: 1px solid var(--line); }
+.divider i { border-color: var(--gold); }
+.timeline li::after { background: var(--gold); }

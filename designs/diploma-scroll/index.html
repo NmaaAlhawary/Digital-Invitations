@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b2744" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="stars" aria-hidden="true"></div>
+    <p class="intro-guest" data-guest></p>
+
+    <div class="scroll" aria-hidden="true">
+      <div class="sheet">
+        <p class="sheet-eyebrow" data-eyebrow></p>
+        <svg class="laurel" viewBox="0 0 120 40"><g fill="none" stroke="#b08d4a" stroke-width="1.6" stroke-linecap="round">
+          <path d="M60 36 C40 34 22 24 14 8" /><path d="M60 36 C80 34 98 24 106 8" />
+          <path d="M20 16 c-6 -2 -8 -6 -8 -10 c5 1 8 4 8 10Z M30 24 c-6 0 -9 -4 -10 -8 c5 0 9 3 10 8Z M42 30 c-6 1 -10 -2 -12 -6 c5 -1 10 1 12 6Z" fill="#c9a865" />
+          <path d="M100 16 c6 -2 8 -6 8 -10 c-5 1 -8 4 -8 10Z M90 24 c6 0 9 -4 10 -8 c-5 0 -9 3 -10 8Z M78 30 c6 1 10 -2 12 -6 c-5 -1 -10 1 -12 6Z" fill="#c9a865" />
+        </g></svg>
+        <p class="sheet-name" data-names></p>
+        <p class="sheet-ar" data-names-ar></p>
+        <p class="sheet-class" data-subtitle></p>
+      </div>
+      <div class="roll top"></div>
+      <div class="roll bottom"></div>
+      <div class="ribbon"><span></span></div>
+    </div>
+
+    <div class="caps" aria-hidden="true"></div>
+    <p class="tap-hint">اضغطوا على الشهادة لفتح الدعوة</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script>
+    // graduation caps that get thrown when the scroll opens
+    (function () {
+      const cap = '<svg viewBox="0 0 80 60"><path d="M40 6 L78 22 L40 38 L2 22Z" fill="#141d33"/><path d="M40 6 L78 22 L40 38 L2 22Z" fill="none" stroke="#2c3b63" stroke-width="1.5"/><path d="M18 29 V44 C18 52 62 52 62 44 V29 L40 38Z" fill="#0f1628"/><path d="M40 22 L66 30 V46" fill="none" stroke="#d7b46a" stroke-width="2"/><circle cx="40" cy="22" r="3" fill="#d7b46a"/><path d="M63 46 l3 10 3 -10Z" fill="#d7b46a"/></svg>';
+      const box = document.querySelector('.caps');
+      [[12, 0, -20], [30, 0.15, 15], [52, 0.05, -8], [72, 0.25, 22], [88, 0.1, -25], [42, 0.35, 30]].forEach(([x, d, r]) => {
+        const el = document.createElement('div');
+        el.className = 'cap';
+        el.style.cssText = `left:${x}%;--d:${d}s;--r:${r}deg`;
+        el.innerHTML = cap;
+        box.append(el);
+      });
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script>document.querySelectorAll('[data-subtitle]').forEach((el) => (el.textContent = INVITE.subtitle || ''));</script>
+  <script src="../../core/engine.js"></script>
+  <script src="../../core/confetti.js"></script>
+</body>
+</html>

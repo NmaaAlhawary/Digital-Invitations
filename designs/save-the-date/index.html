@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e9e4dc" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <p class="intro-guest" data-guest></p>
+    <div class="cal" aria-hidden="true">
+      <div class="rings"><i></i><i></i><i></i><i></i></div>
+      <div class="page next" id="pageNext"></div>
+      <div class="page prev" id="pagePrev"></div>
+    </div>
+    <div class="std">
+      <p class="std-title">Save the Date</p>
+      <p class="std-names" data-names></p>
+    </div>
+    <p class="tap-hint">اضغطوا لتقليب الصفحة</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const months = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+      const en = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const days = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+      const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+      // read the date as written (local wall-clock of the event), not the viewer's timezone
+      const [Y, M, D] = INVITE.date.slice(0, 10).split('-').map(Number);
+      const page = (y, m, mark) => {
+        const first = new Date(Date.UTC(y, m, 1)).getUTCDay();
+        const n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        let cells = days.map((d) => `<b>${d}</b>`).join('');
+        for (let i = 0; i < first; i++) cells += '<span></span>';
+        for (let d = 1; d <= n; d++) cells += `<span class="${d === mark ? 'mark' : ''}">${ar(d)}${d === mark ? '<svg class="circle" viewBox="0 0 60 50"><path d="M50 12 C40 0 8 2 5 22 C2 42 34 50 50 38 C60 30 58 14 44 8"/></svg>' : ''}</span>`;
+        return `<header><strong>${months[m]}</strong><small>${en[m]} ${y}</small></header><div class="grid">${cells}</div>`;
+      };
+      document.getElementById('pageNext').innerHTML = page(Y, M - 1, D);
+      const pm = M - 2 < 0 ? 11 : M - 2, py = M - 2 < 0 ? Y - 1 : Y;
+      document.getElementById('pagePrev').innerHTML = page(py, pm, 0);
+    })();
+  </script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

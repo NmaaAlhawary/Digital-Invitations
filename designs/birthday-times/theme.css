@@ -1,0 +1,100 @@
+/* Birthday Times — a front page spins in like an old film headline. Adult birthdays. */
+:root {
+  --bg: #efe9dc;
+  --paper: #f8f4ea;
+  --ink: #1c1a17;
+  --muted: #6e675b;
+  --accent: #b3261e;
+  --accent-ink: #fff;
+  --line: rgba(28, 26, 23, 0.22);
+  --radius: 4px;
+  --card-shadow: 3px 3px 0 #1c1a17;
+  --font-script: 'Playfair Display', serif;
+  --font-serif: 'Playfair Display', serif;
+}
+body { background: #efe9dc; }
+.names { font-weight: 900; font-style: italic; }
+
+#intro { cursor: pointer; overflow: hidden; background: radial-gradient(80% 60% at 50% 50%, #3a352d, #1c1a17); }
+.grain {
+  position: absolute;
+  inset: -50%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+  animation: grain 0.5s steps(3) infinite;
+}
+@keyframes grain { 33% { transform: translate(1px, -2px); } 66% { transform: translate(-2px, 1px); } }
+
+.badge {
+  position: absolute;
+  top: max(34px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 14px;
+  animation: blink 1s steps(2) infinite;
+}
+.badge b { font-family: var(--font-ar); letter-spacing: 0; margin-inline-end: 8px; }
+@keyframes blink { 50% { opacity: 0.55; } }
+body.opening .badge { opacity: 0; animation: none; transition: opacity 0.3s; }
+.intro-guest { position: absolute; top: calc(max(34px, env(safe-area-inset-top)) + 44px); inset-inline: 0; text-align: center; color: #efe9dc; }
+
+.paper {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(340px, 88vw);
+  padding: 16px 16px 12px;
+  background: linear-gradient(135deg, #f8f4ea, #ece4d0);
+  color: var(--ink);
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%) scale(0.42) rotate(-14deg);
+  filter: sepia(0.15);
+}
+body:not(.opening) .paper { animation: idle 3s ease-in-out infinite alternate; }
+@keyframes idle { to { transform: translate(-50%, -52%) scale(0.44) rotate(-10deg); } }
+body.opening .paper { animation: spin 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes spin {
+  from { transform: translate(-50%, -50%) scale(0.05) rotate(-14deg); }
+  to { transform: translate(-50%, -50%) scale(1) rotate(1078deg); }
+}
+
+.mast { border-bottom: 3px double var(--ink); text-align: center; padding-bottom: 6px; }
+.mast-row { display: flex; justify-content: space-between; font-size: 0.7rem; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.mast h1 { font-family: 'UnifrakturMaguntia', serif; font-weight: 400; font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1.2; direction: ltr; }
+.mast-ar { font-size: 0.8rem; margin-top: -4px; }
+.headline { font-family: 'Playfair Display', serif; font-weight: 900; text-transform: uppercase; font-size: clamp(1.6rem, 8vw, 2.2rem); line-height: 1.05; text-align: center; margin: 10px 0 4px; direction: ltr; }
+.subhead { text-align: center; font-weight: 700; font-size: 1.05rem; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+.cols { display: grid; grid-template-columns: 1fr 1.1fr; gap: 10px; margin-top: 8px; font-size: 0.78rem; line-height: 1.6; }
+.photo {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  aspect-ratio: 3 / 4;
+  background: radial-gradient(circle, #6e675b 1px, transparent 1.3px) 0 0 / 5px 5px, #cfc6b2;
+  border: 1px solid var(--ink);
+}
+.photo span { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 3rem; color: #1c1a17; direction: ltr; }
+.photo small { font-size: 0.6rem; padding: 0 4px; text-align: center; }
+.col p { text-align: justify; }
+.col p + p { margin-top: 4px; }
+.footer-line { margin-top: 8px; border-top: 1px solid var(--ink); padding-top: 4px; text-align: center; font-style: italic; font-size: 0.75rem; }
+
+.tap-hint { position: absolute; bottom: max(30px, env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; color: #efe9dc; }
+
+/* content: newspaper columns */
+#content { gap: 18px; }
+.hero { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--card-shadow); }
+.hero .names { color: var(--ink); text-transform: uppercase; font-size: clamp(2.6rem, 13vw, 3.6rem); }
+.card { border: 2px solid var(--ink); }
+.card h2 { color: var(--ink); font-size: 1.4rem; border-bottom: 3px double var(--ink); padding-bottom: 6px; }
+.btn { border-radius: 0; }
+.countdown div { border-radius: 0; border-color: var(--ink); }
+.countdown b { color: var(--accent); }
+.divider i { border-color: var(--accent); }
+.timeline li::after { background: var(--accent); }

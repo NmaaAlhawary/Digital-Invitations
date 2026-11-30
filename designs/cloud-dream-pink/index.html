@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3b8cf" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="../cloud-dream/theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="sky" aria-hidden="true">
+      <div class="twinkles"></div>
+      <svg class="moon" viewBox="0 0 100 100"><path d="M64 10 A42 42 0 1 0 90 70 A34 34 0 1 1 64 10Z" fill="#fff6d8" /></svg>
+      <div class="mobile">
+        <i style="--x:-70px;--h:70px;--d:0s">★</i><i style="--x:-25px;--h:110px;--d:.4s">★</i>
+        <i style="--x:25px;--h:90px;--d:.8s">★</i><i style="--x:70px;--h:60px;--d:.2s">★</i>
+      </div>
+    </div>
+    <div class="baby-name" aria-hidden="true">
+      <p class="bn-eyebrow" data-eyebrow></p>
+      <p class="bn-name" data-names></p>
+      <p class="bn-ar" data-names-ar></p>
+    </div>
+
+    <svg class="clouds left" viewBox="0 0 400 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+    <svg class="clouds right" viewBox="0 0 400 800" preserveAspectRatio="xMinYMid slice" aria-hidden="true"></svg>
+
+    <div class="closed-copy">
+      <p class="intro-guest" data-guest></p>
+      <p class="cc-title">في خبر حلو بانتظاركم ☁️</p>
+    </div>
+    <p class="tap-hint">اضغطوا على الغيوم لفتح الدعوة</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script>
+    // fluffy cloud banks: left bank drawn once, right bank mirrored
+    (function () {
+      let s = 5;
+      const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      let puffs = '';
+      for (let i = 0; i < 70; i++) {
+        const y = -40 + rnd() * 880;
+        const edge = 230 + Math.sin(y / 70) * 25;
+        const x = edge - rnd() * 200;
+        const r = 40 + rnd() * 55;
+        puffs += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}"/>`;
+      }
+      const art = `
+        <defs><radialGradient id="pg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3ecfa"/></radialGradient></defs>
+        <g fill="#c9d8f0" transform="translate(6 10)">${puffs}</g>
+        <g fill="url(#pg)">${puffs}</g>
+        <rect x="-400" y="-50" width="560" height="900" fill="#fff"/>`;
+      document.querySelector('.clouds.left').innerHTML = art;
+      document.querySelector('.clouds.right').innerHTML = `<g transform="translate(400 0) scale(-1 1)">${art}</g>`;
+      const tw = document.querySelector('.twinkles');
+      for (let i = 0; i < 28; i++) {
+        const t = document.createElement('b');
+        t.style.cssText = `left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 70).toFixed(1)}%;--d:${(rnd() * 3).toFixed(2)}s;--z:${(0.6 + rnd()).toFixed(2)}`;
+        tw.append(t);
+      }
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

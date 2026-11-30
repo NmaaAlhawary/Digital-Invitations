@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1430" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="night" aria-hidden="true"><div class="stars"></div></div>
+    <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#fff4d6" /><circle cx="64" cy="42" r="36" fill="#141a3d" /></svg>
+    <canvas id="fw" aria-hidden="true"></canvas>
+
+    <svg class="skyline" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#0a0d22" d="M0 220 V150 H20 V130 H34 V150 H48 V112 H62 V100 H70 V112 H84 V150 H100 V138 C100 110 140 110 140 138 V150 H152 V96 L158 80 L164 96 V150 H176 V126 H196 V100 C196 70 244 70 244 100 V126 H264 V150 H276 V92 L282 74 L288 92 V150 H300 V120 H322 V150 H336 V108 H350 V96 H358 V108 H372 V150 H388 V132 H400 V220Z" />
+      <circle cx="220" cy="68" r="4" fill="#0a0d22" /><path d="M219 64 V54 h2 V64Z" fill="#0a0d22" />
+      <g fill="#f8d27a" opacity=".8">
+        <rect x="24" y="160" width="4" height="5" /><rect x="54" y="122" width="4" height="5" /><rect x="70" y="150" width="4" height="5" />
+        <rect x="112" y="160" width="4" height="5" /><rect x="128" y="146" width="4" height="5" /><rect x="182" y="140" width="4" height="5" />
+        <rect x="210" y="112" width="5" height="7" /><rect x="226" y="112" width="5" height="7" /><rect x="250" y="140" width="4" height="5" />
+        <rect x="306" y="134" width="4" height="5" /><rect x="342" y="118" width="4" height="5" /><rect x="360" y="160" width="4" height="5" />
+      </g>
+      <rect y="196" width="400" height="24" fill="#070918" />
+    </svg>
+
+    <div class="intro-copy">
+      <p class="intro-eyebrow" data-eyebrow></p>
+      <p class="intro-names" data-names></p>
+      <p class="intro-ar" data-names-ar></p>
+      <p class="intro-guest" data-guest></p>
+    </div>
+    <p class="tap-hint">اضغطوا لنبدأ الاحتفال ✨</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script>
+    // fireworks: a few rockets now and then; a big show once the invite opens
+    (function () {
+      const cv = document.getElementById('fw');
+      const ctx = cv.getContext('2d');
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+      fit(); addEventListener('resize', fit);
+      const palettes = [['#ffd27a', '#fff3cf'], ['#ff8fb1', '#ffd1e0'], ['#9fd8ff', '#e6f6ff'], ['#c9a2ff', '#efe3ff'], ['#ffe08a', '#ff9f6b']];
+      const rockets = [], sparks = [];
+      const launch = () => {
+        const W = cv.width, H = cv.height;
+        rockets.push({ x: W * (0.15 + Math.random() * 0.7), y: H * 0.95, vy: -(H / 75) * (0.8 + Math.random() * 0.3), ty: H * (0.12 + Math.random() * 0.3), pal: palettes[(Math.random() * palettes.length) | 0] });
+      };
+      const explode = (r) => {
+        const n = 70 + ((Math.random() * 40) | 0);
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2, v = (2 + Math.random() * 3.2) * dpr;
+          sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: r.pal[i % 2] });
+        }
+      };
+      let show = false, last = 0, quiet = 0;
+      document.addEventListener('invite:opening', () => { show = true; for (let i = 0; i < 4; i++) setTimeout(launch, i * 180); });
+      (function frame(t) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,.22)';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.globalCompositeOperation = 'lighter';
+        if (show ? t - last > 260 : t - quiet > 2600) { launch(); last = quiet = t; }
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy; r.vy *= 0.985;
+          ctx.fillStyle = r.pal[1]; ctx.fillRect(r.x - dpr, r.y, 2 * dpr, 6 * dpr);
+          if (r.y <= r.ty || r.vy > -2) { explode(r); rockets.splice(i, 1); }
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.04 * dpr; s.vx *= 0.985; s.vy *= 0.985; s.life -= 0.012;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = s.life; ctx.fillStyle = s.c;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 1.6 * dpr, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!document.body.classList.contains('opened') || sparks.length) requestAnimationFrame(frame);
+      })(0);
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

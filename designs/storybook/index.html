@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2c2219" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="desk" aria-hidden="true"></div>
+    <p class="intro-guest" data-guest></p>
+
+    <div class="book" aria-hidden="true">
+      <div class="pages"></div>
+      <div class="page">
+        <p class="p-chapter">الفصل الأخير</p>
+        <p class="p-eyebrow" data-eyebrow></p>
+        <p class="p-name" data-names></p>
+        <p class="p-ar" data-names-ar></p>
+        <p class="p-sub" data-subtitle></p>
+      </div>
+      <div class="cover">
+        <div class="cover-front">
+          <div class="frame">
+            <svg class="cap" viewBox="0 0 80 50"><path d="M40 4 L76 18 L40 32 L4 18Z" fill="#d9b45f" /><path d="M20 24 V36 C20 44 60 44 60 36 V24 L40 32Z" fill="#c29c48" /><path d="M40 18 L64 26 V40" fill="none" stroke="#d9b45f" stroke-width="2" /></svg>
+            <p class="c-title">The Story of</p>
+            <p class="c-name" data-names></p>
+            <p class="c-ar" data-names-ar></p>
+          </div>
+        </div>
+        <div class="cover-back"></div>
+      </div>
+    </div>
+
+    <p class="tap-hint">اضغطوا لفتح الكتاب</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script src="config.js"></script>
+  <script>document.querySelectorAll('[data-subtitle]').forEach((el) => (el.textContent = INVITE.subtitle || ''));</script>
+  <script src="../../core/engine.js"></script>
+  <script src="../../core/confetti.js"></script>
+</body>
+</html>

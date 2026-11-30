@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6f6e48" />
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro">
+    <div class="scene">
+      <!-- inner card, seen once the flaps part -->
+      <div class="inner">
+        <p class="inner-eyebrow">دعوة زفاف</p>
+        <p class="inner-names" data-names></p>
+      </div>
+      <svg class="flap left" viewBox="0 0 400 800" aria-hidden="true"></svg>
+      <svg class="flap right" viewBox="0 0 400 800" aria-hidden="true"></svg>
+      <button class="seal" data-open aria-label="اضغط لفتح الدعوة"><span data-monogram></span></button>
+    </div>
+    <p class="intro-guest" data-guest></p>
+    <p class="tap-hint">اضغطوا على الختم لفتح الدعوة</p>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="emboss" x="-5%" y="-5%" width="110%" height="110%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b" />
+        <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".75" specularExponent="14" lighting-color="#f1eed6" result="spec">
+          <feDistantLight azimuth="225" elevation="42" />
+        </feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
+        <feOffset in="SourceAlpha" dx="1.1" dy="1.4" result="off" />
+        <feFlood flood-color="#33331a" flood-opacity=".5" />
+        <feComposite in2="off" operator="in" result="shadow" />
+        <feMerge><feMergeNode in="shadow" /><feMergeNode in="SourceGraphic" /><feMergeNode in="specIn" /></feMerge>
+      </filter>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" />
+        <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .22 0" />
+      </filter>
+      <filter id="flapShadow" x="-20%" y="-5%" width="140%" height="110%">
+        <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#2a2a14" flood-opacity=".45" />
+      </filter>
+      <!-- one embossed flower -->
+      <symbol id="flower" viewBox="-20 -20 40 40" overflow="visible">
+        <g>
+          <circle r="6.5" cx="0" cy="-9" /><circle r="6.5" cx="8.6" cy="-2.8" /><circle r="6.5" cx="5.3" cy="7.3" />
+          <circle r="6.5" cx="-5.3" cy="7.3" /><circle r="6.5" cx="-8.6" cy="-2.8" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="content"></main>
+
+  <script>
+    // Build the two scalloped lace flaps. Only the left one is computed; the right is its mirror.
+    (function () {
+      const OLIVE = '#807f57';
+      const q = (t, a, b, c) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c;
+      // edge curve: top (118,-20) → control (300,400) → bottom (118,820)
+      const edge = (t) => [q(t, 118, 292, 118), q(t, -20, 400, 820)];
+      const normal = (t) => {
+        const d = 0.001, [x1, y1] = edge(Math.max(0, t - d)), [x2, y2] = edge(Math.min(1, t + d));
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+        return [dy / L, -dx / L]; // points away from the flap (toward the centre)
+      };
+      const along = (t, off) => { const [x, y] = edge(t), [nx, ny] = normal(t); return [x - nx * off, y - ny * off]; };
+
+      // scallops: even spacing along the curve
+      const pts = [];
+      const N = 2000;
+      let acc = 0, prev = edge(0), step = 24;
+      pts.push([0, prev]);
+      for (let i = 1; i <= N; i++) {
+        const t = i / N, p = edge(t);
+        acc += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+        prev = p;
+        if (acc >= step) { pts.push([t, p]); acc = 0; }
+      }
+      let d = `M-40 -20 L${pts[0][1][0].toFixed(1)} ${pts[0][1][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [a, b] = [pts[i - 1][1], pts[i][1]];
+        const r = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2;
+        d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+      }
+      d += ' L-40 820 Z';
+
+      // perforations + vine follow the edge
+      let holes = '';
+      for (let i = 1; i < pts.length; i++) {
+        const t = (pts[i - 1][0] + pts[i][0]) / 2;
+        for (const k of [-0.25, 0.25]) {
+          const [x, y] = along(t + k * (pts[i][0] - pts[i - 1][0]), 14);
+          holes += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6"/>`;
+        }
+      }
+      let stem = '', blooms = '';
+      for (let i = 0; i <= 80; i++) {
+        const t = i / 80, wave = Math.sin(t * Math.PI * 9) * 9;
+        const [x, y] = along(t, 52 + wave);
+        stem += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      const flower = (x, y, s, rot) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})"><use href="#flower" x="-20" y="-20" width="40" height="40"/><circle r="4" fill="${OLIVE}" stroke="#6d6c48" stroke-width="1"/><circle r="1.4" fill="#6d6c48"/></g>`;
+      const leaf = (x, y, rot, s = 1) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})" d="M0 0 C6 -8 18 -8 24 0 C18 8 6 8 0 0Z"/>`;
+      const bud = (x, y, rot) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})"><path d="M0 0 C-5 -6 -4 -14 0 -18 C4 -14 5 -6 0 0Z"/><path d="M0 0 V10" fill="none" stroke="${OLIVE}" stroke-width="1.6"/></g>`;
+      [0.06, 0.2, 0.35, 0.5, 0.65, 0.8, 0.94].forEach((t, i) => {
+        const [x, y] = along(t, 52 + Math.sin(t * Math.PI * 9) * 9);
+        blooms += flower(x, y, i % 2 ? 0.95 : 1.15, i * 23);
+        const [lx, ly] = along(t + 0.035, 60);
+        blooms += leaf(lx, ly, -30 + i * 40, 0.9) + leaf(lx - 4, ly + 6, 140 + i * 20, 0.75);
+        const [bx, by] = along(t + 0.07, 30);
+        blooms += bud(bx, by, 60 + i * 10);
+      });
+      // a few scattered flowers on the open area of the flap
+      [[40, 120, 0.9], [70, 330, 1.2], [30, 520, 0.8], [62, 700, 1.05], [110, 250, 0.7], [100, 610, 0.75]].forEach(([x, y, s], i) => {
+        blooms += flower(x, y, s, i * 31) + leaf(x + 14, y + 14, 40 + i * 25, 0.8) + leaf(x - 16, y + 8, 200 + i * 15, 0.7);
+      });
+
+      const art = `
+        <g filter="url(#flapShadow)"><path d="${d}" fill="${OLIVE}"/></g>
+        <clipPath id="CLIP"><path d="${d}"/></clipPath>
+        <g clip-path="url(#CLIP)">
+          <rect x="-40" y="-20" width="480" height="840" filter="url(#grain)"/>
+          <g filter="url(#emboss)" fill="${OLIVE}">
+            <path d="${stem}" fill="none" stroke="${OLIVE}" stroke-width="2.2" stroke-linecap="round"/>
+            ${blooms}
+          </g>
+          <g fill="#4c4b2c" opacity=".75">${holes}</g>
+        </g>`;
+      document.querySelector('.flap.left').innerHTML = art.replace(/CLIP/g, 'clipL');
+      document.querySelector('.flap.right').innerHTML = `<g transform="translate(400 0) scale(-1 1)">${art.replace(/CLIP/g, 'clipR')}</g>`;
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

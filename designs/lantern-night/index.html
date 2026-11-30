@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#16122e" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="pattern" aria-hidden="true"></div>
+    <svg class="crescent" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M62 8 A44 44 0 1 0 92 72 A36 36 0 1 1 62 8Z" fill="#f6d98c" />
+      <path d="M78 30 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z" fill="#f6d98c" />
+    </svg>
+
+    <div class="lanterns" aria-hidden="true"></div>
+
+    <div class="intro-copy">
+      <p class="ramadan">رمضان كريم</p>
+      <p class="intro-eyebrow" data-eyebrow></p>
+      <p class="intro-names" data-names-ar></p>
+      <p class="intro-guest" data-guest></p>
+    </div>
+    <p class="tap-hint">اضغطوا لإضاءة الفوانيس</p>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8a6420" /><stop offset=".5" stop-color="#e2b75a" /><stop offset="1" stop-color="#8a6420" /></linearGradient>
+      <symbol id="fanous" viewBox="0 0 60 130" overflow="visible">
+        <path d="M30 0 V10" stroke="#c99a45" stroke-width="2" />
+        <circle cx="30" cy="12" r="4" fill="none" stroke="url(#brass)" stroke-width="2" />
+        <path d="M18 30 C18 20 42 20 42 30Z" fill="url(#brass)" />
+        <path d="M12 32 H48 L44 38 H16Z" fill="url(#brass)" />
+        <g class="glass">
+          <path d="M16 38 H44 L50 66 L44 96 H16 L10 66Z" style="fill: var(--glass)" />
+          <path d="M16 38 H44 L50 66 L44 96 H16 L10 66Z M30 38 V96 M10 66 H50 M16 38 L10 66 L16 96 M44 38 L50 66 L44 96" fill="none" stroke="url(#brass)" stroke-width="2" />
+          <path d="M22 50 q8 -8 16 0 q-8 8 -16 0Z M22 82 q8 -8 16 0 q-8 8 -16 0Z" fill="none" stroke="url(#brass)" stroke-width="1.4" />
+        </g>
+        <path d="M14 96 H46 L42 104 H18Z" fill="url(#brass)" />
+        <path d="M24 104 H36 L30 118Z" fill="url(#brass)" />
+        <circle cx="30" cy="122" r="3" fill="#e2b75a" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="content"></main>
+
+  <script>
+    (function () {
+      // [x%, string length px, scale, light delay s, glass colour]
+      const L = [[12, 70, 0.8, 0.2, '#f2a65a'], [30, 150, 1, 0.5, '#f6d98c'], [50, 40, 1.25, 0.8, '#ff8f7a'], [70, 130, 0.95, 1.1, '#9fe0d0'], [88, 60, 0.75, 1.4, '#f6d98c']];
+      document.querySelector('.lanterns').innerHTML = L.map(([x, h, s, d, c], i) => `
+        <div class="lantern" style="left:${x}%;--h:${h}px;--s:${s};--d:${d}s;--lit:${c};--sw:${2.6 + i * 0.3}s">
+          <div class="string"></div>
+          <div class="glow"></div>
+          <svg viewBox="0 0 60 130" overflow="visible"><use href="#fanous" /></svg>
+        </div>`).join('');
+    })();
+  </script>
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

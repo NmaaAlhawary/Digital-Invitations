@@ -1,0 +1,25 @@
+// Demo — kids birthday.
+window.INVITE = {
+  occasion: 'birthday',
+  people: ['Jana'],
+  peopleAr: ['جنى'],
+  subtitle: 'تكمل ٧ سنوات! 🎂',
+  date: '2027-04-10T16:00:00+03:00',
+  dateText: 'السبت، ١٠ نيسان ٢٠٢٧ – الساعة ٤ العصر',
+  inviteTitle: 'تعالوا نحتفل مع جنى!',
+  inviteText: 'ألعاب، كيك، بالونات وكثير ضحك… ما بتكمل الحفلة بدونكم!',
+  schedule: [
+    { time: '٤:٠٠ م', title: 'وصول الأبطال' },
+    { time: '٤:٣٠ م', title: 'ألعاب ومسابقات', note: 'مع مهرّج الحفلة' },
+    { time: '٥:٣٠ م', title: 'إطفاء الشموع وقطع الكيك' },
+  ],
+  notes: [{ icon: 'dress', title: 'لبس الحفلة', text: 'اللون الزهري أو البنفسجي إذا حابّين 💜' }],
+  venue: { name: 'جمبو بارك', address: 'عمّان – الصويفية', query: 'Sweifieh Amman Jordan' },
+  rsvp: { whatsapp: '962790000000', deadline: '٥ نيسان', maxGuests: 4, text: 'خبّرونا إذا رح تيجوا حتى نجهّز الهدايا لكل الأطفال' },
+  labels: { messageLabel: 'كلمة حلوة لجنى' },
+  music: null,
+  confetti: { delay: 1200, originY: 0.55, count: 200 },
+  openDelay: 3800,
+  closing: 'نشوفكم بالحفلة! 🎈',
+  brand: { name: 'Your Brand', url: '#' },
+};

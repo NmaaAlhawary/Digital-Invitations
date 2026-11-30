@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a0a12" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="stage" aria-hidden="true">
+      <div class="spot"></div>
+      <div class="stage-copy">
+        <p class="sc-eyebrow" data-eyebrow></p>
+        <p class="sc-names" data-names></p>
+        <p class="sc-ar" data-names-ar></p>
+      </div>
+      <div class="floor"></div>
+    </div>
+
+    <div class="curtain left" aria-hidden="true"></div>
+    <div class="curtain right" aria-hidden="true"></div>
+    <div class="valance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="chandelier" viewBox="0 0 120 110" aria-hidden="true">
+      <path d="M60 0 V28" stroke="#c9a24f" stroke-width="2" />
+      <path d="M20 52 Q60 78 100 52" fill="none" stroke="#c9a24f" stroke-width="3" />
+      <path d="M36 44 Q60 60 84 44" fill="none" stroke="#c9a24f" stroke-width="2.4" />
+      <circle cx="60" cy="34" r="7" fill="#e6c77a" />
+      <g fill="#fff3cf">
+        <path d="M20 52 l-3 -12 3 -5 3 5Z" /><path d="M40 61 l-3 -12 3 -5 3 5Z" /><path d="M60 64 l-3 -12 3 -5 3 5Z" />
+        <path d="M80 61 l-3 -12 3 -5 3 5Z" /><path d="M100 52 l-3 -12 3 -5 3 5Z" />
+      </g>
+      <g fill="#f5e7c0" opacity=".9">
+        <circle cx="24" cy="66" r="2.4" /><circle cx="42" cy="76" r="2.6" /><circle cx="60" cy="80" r="3" /><circle cx="78" cy="76" r="2.6" /><circle cx="96" cy="66" r="2.4" />
+        <circle cx="42" cy="88" r="2" /><circle cx="60" cy="96" r="2.4" /><circle cx="78" cy="88" r="2" />
+      </g>
+    </svg>
+
+    <div class="closed-copy">
+      <p class="intro-guest" data-guest></p>
+      <p class="cc-title">العرض على وشك أن يبدأ</p>
+    </div>
+    <p class="tap-hint">اضغطوا لرفع الستارة</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+</body>
+</html>

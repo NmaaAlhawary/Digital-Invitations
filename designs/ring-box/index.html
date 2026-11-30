@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3dfdb" />
+  <title>Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../core/base.css" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="intro" data-open role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="intro-copy">
+      <p class="intro-eyebrow" data-eyebrow></p>
+      <p class="intro-names" data-names></p>
+      <p class="intro-guest" data-guest></p>
+    </div>
+
+    <div class="box" aria-hidden="true">
+      <!-- inside of the box: satin cushion with the ring -->
+      <div class="inside">
+        <svg class="ring" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6e2b0" /><stop offset=".45" stop-color="#c9a15a" /><stop offset="1" stop-color="#8f6a2c" />
+            </linearGradient>
+            <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" /><stop offset=".5" stop-color="#dfeef7" /><stop offset="1" stop-color="#a9c7da" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="80" rx="30" ry="30" fill="none" stroke="url(#band)" stroke-width="7" />
+          <path d="M52 50 L60 44 L68 50 Z" fill="#b78f4a" />
+          <path d="M44 34 L52 24 H68 L76 34 L60 52 Z" fill="url(#gem)" stroke="#9db8cc" stroke-width="1" />
+          <path d="M44 34 H76 M52 24 L56 34 L60 52 L64 34 L68 24 M56 34 L60 24 L64 34" fill="none" stroke="#9db8cc" stroke-width=".8" />
+          <g class="sparkles" fill="#fff">
+            <path d="M84 18 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" />
+            <path d="M34 20 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4Z" />
+            <path d="M92 44 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1Z" />
+          </g>
+        </svg>
+      </div>
+      <div class="lid"><div class="lid-front"></div><div class="lid-back"></div></div>
+      <div class="base"></div>
+    </div>
+
+    <p class="tap-hint">اضغطوا على العلبة لفتح الدعوة</p>
+  </div>
+
+  <main id="content"></main>
+
+  <script src="config.js"></script>
+  <script src="../../core/engine.js"></script>
+  <script src="../../core/confetti.js"></script>
+</body>
+</html>

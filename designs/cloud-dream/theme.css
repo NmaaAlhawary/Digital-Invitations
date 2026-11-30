@@ -1,0 +1,75 @@
+/* Cloud Dream — clouds drift apart to reveal a starry sky and the baby's name. New baby.
+   Swap --sky-top/--sky-bottom for pink (girl) or keep blue (boy). */
+:root {
+  --sky-top: #8fb3e3;
+  --sky-bottom: #d9c9f0;
+  --bg: #f3f6fc;
+  --paper: #ffffff;
+  --ink: #34405e;
+  --muted: #7d88a3;
+  --accent: #5b7fc4;
+  --accent-ink: #fff;
+  --line: rgba(91, 127, 196, 0.16);
+  --radius: 26px;
+  --font-ar: 'Baloo Bhaijaan 2', sans-serif;
+  --font-serif: 'Baloo Bhaijaan 2', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+}
+body { line-height: 1.75; background: linear-gradient(color-mix(in srgb, var(--sky-top) 30%, white), var(--bg) 40%); background-attachment: fixed; }
+
+#intro { cursor: pointer; overflow: hidden; background: #fff; }
+.sky { position: absolute; inset: 0; background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
+.twinkles b {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #fff;
+  transform: scale(var(--z));
+  animation: tw 2.6s ease-in-out var(--d) infinite;
+}
+@keyframes tw { 50% { opacity: 0.2; } }
+.moon { position: absolute; top: 9%; right: 14%; width: 74px; filter: drop-shadow(0 0 18px rgba(255, 246, 216, 0.8)); }
+.mobile { position: absolute; top: 0; left: 50%; }
+.mobile i {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  font-style: normal;
+  color: #ffe9a8;
+  font-size: 26px;
+  transform-origin: 50% calc(-1 * var(--h));
+  translate: -50% var(--h);
+  animation: sway 3s ease-in-out var(--d) infinite alternate;
+  text-shadow: 0 0 10px rgba(255, 233, 168, 0.8);
+}
+.mobile i::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--h); background: rgba(255, 255, 255, 0.6); }
+@keyframes sway { from { rotate: -6deg; } to { rotate: 6deg; } }
+
+.baby-name { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #fff; text-shadow: 0 2px 12px rgba(60, 70, 120, 0.35); opacity: 0; transform: translateY(20px); transition: opacity 1s 1.2s, transform 1.4s 1.2s; }
+body.opening .baby-name { opacity: 1; transform: none; }
+.bn-eyebrow { font-size: 1.15rem; }
+.bn-name { font-family: var(--font-script); font-size: clamp(3.6rem, 18vw, 5.2rem); line-height: 1.2; direction: ltr; }
+.bn-ar { font-size: 1.5rem; font-weight: 700; }
+
+.clouds { position: absolute; top: 0; height: 100%; width: 62%; transition: transform 2.4s cubic-bezier(0.55, 0, 0.25, 1) 0.2s; }
+.clouds.left { left: 0; }
+.clouds.right { right: 0; }
+body.opening .clouds.left { transform: translateX(-90%); }
+body.opening .clouds.right { transform: translateX(90%); }
+
+.closed-copy { position: absolute; inset: 40% 16px auto; text-align: center; color: var(--ink); transition: opacity 0.5s; z-index: 2; }
+body.opening .closed-copy { opacity: 0; }
+.cc-title { font-size: 1.5rem; font-weight: 700; }
+.intro-guest { color: var(--muted); font-size: 1.05rem; }
+.tap-hint { position: absolute; bottom: max(30px, env(safe-area-inset-bottom)); inset-inline: 0; text-align: center; color: var(--accent); font-weight: 600; z-index: 2; }
+
+/* content */
+.hero { background: linear-gradient(var(--sky-top), var(--sky-bottom)); color: #fff; border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.hero .names, .hero .bismillah { color: #fff; }
+.hero .eyebrow, .hero .verse-ref, .hero .subtitle, .hero .names em { color: rgba(255, 255, 255, 0.85); }
+.hero .divider i { border-color: #ffe9a8; }
+.card { border: 1px solid var(--line); }
+.countdown div { background: #f3f6fc; }
+.timeline li::after { background: #ffd66b; }
